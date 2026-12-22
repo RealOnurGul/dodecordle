@@ -125,7 +125,7 @@ export default function HowToPlayPage() {
               <div>
                 <h3 className="text-lg font-semibold text-white mb-1">Where can I read your privacy policy?</h3>
                 <p>
-                  You can read how we handle data and cookies on our <Link href="/privacy" className="text-blue-400 hover:text-blue-300 underline">Privacy Policy</Link> page.
+                  You can read how we handle data on our <Link href="/privacy" className="text-blue-400 hover:text-blue-300 underline">Privacy Policy</Link> page.
                 </p>
               </div>
             </div>

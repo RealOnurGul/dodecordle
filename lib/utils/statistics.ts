@@ -7,7 +7,7 @@ export interface GameStatistics {
   lastPlayedDate: string | null;
 }
 
-const STATS_KEY = 'dodecordle-stats';
+export const STATS_KEY = 'dodecordle-stats';
 
 export function getStatistics(): GameStatistics {
   if (typeof window === 'undefined') {

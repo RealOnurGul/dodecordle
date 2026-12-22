@@ -60,7 +60,7 @@ export default function AboutPage() {
               We also wanted to support both casual and serious players. The daily game gives you one shared puzzle to talk about with others. The practice word puzzle gives you unlimited games for learning strategies or just playing more. Both modes use the same 14-guess limit per game so the difficulty is consistent.
             </p>
             <p>
-              We care about privacy too. You can read how we handle data and third-party services (such as analytics and ads) on our <Link href="/privacy" className="text-blue-400 hover:text-blue-300 underline">Privacy Policy</Link> page.
+              We care about privacy too. You can read how we handle data and third-party services (hosting and analytics) on our <Link href="/privacy" className="text-blue-400 hover:text-blue-300 underline">Privacy Policy</Link> page.
             </p>
           </section>
 
