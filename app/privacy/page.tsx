@@ -1,12 +1,12 @@
-import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
+import ClearDataButton from '@/components/ClearDataButton';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: 'Privacy Policy | Dodecordle',
   description:
-    'Privacy policy for Dodecordle. How we handle data, cookies, and third-party services including Google AdSense and Vercel.',
+    'Privacy policy for Dodecordle. What is saved in your browser, what Vercel receives as our host and analytics provider, and how to clear your data.',
   path: '/privacy',
 });
 
@@ -17,75 +17,68 @@ export default function PrivacyPage() {
         <PageHeader />
 
         <h1 className="text-3xl sm:text-4xl font-bold mb-6">Privacy Policy</h1>
-        <p className="text-gray-400 mb-8">Last updated: January 13, 2025</p>
+        <p className="text-gray-400 mb-8">Last updated: December 22, 2026</p>
 
         <div className="space-y-6 text-gray-300">
           <section>
             <p>
-              Dodecordle ("we", "our", or "the site") respects your privacy. This Privacy Policy explains how information is collected and used when you visit our website.
+              Dodecordle is run by Onur Gül. This page explains what information is handled when you play, where it goes, and how to remove it.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-3">Information We Do Not Collect</h2>
+            <h2 className="text-2xl font-semibold text-white mb-3">The Short Version</h2>
             <p>
-              We do not require users to create accounts and we do not directly collect personal information such as names, email addresses, or passwords.
+              There are no accounts, no ads, and we set no cookies. Your game is saved only in your own browser. Vercel hosts the site and counts visits for us.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-3">Third-Party Services</h2>
+            <h2 className="text-2xl font-semibold text-white mb-3">Game Data Saved in Your Browser</h2>
             <p className="mb-4">
-              We use third-party services that may collect information automatically:
+              When you start the daily game, your guesses, results and the puzzle date are saved in your browser's local storage so you can leave and come back. This data is not sent to us. A saved game is removed the next time you open the site after a new daily puzzle has started. Practice games are not saved.
             </p>
-            <div className="ml-4 space-y-4">
-              <div>
-                <h3 className="text-xl font-semibold text-white mb-2">Google AdSense</h3>
-                <p>
-                  We display advertisements provided by Google AdSense. Google may use cookies and similar technologies to serve ads based on your visits to this and other websites. Users may opt out of personalized advertising by visiting{" "}
-                  <a
-                    href="https://www.google.com/settings/ads"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-400 hover:text-blue-300 underline"
-                  >
-                    Google's Ads Settings
-                  </a>.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-white mb-2">Vercel</h3>
-                <p>
-                  Our website is hosted on Vercel. Vercel may collect basic technical information such as IP addresses, browser type, and request logs for security and performance purposes.
-                </p>
-              </div>
-            </div>
+            <p className="mb-4">
+              You can remove everything Dodecordle has saved in this browser, including statistics left by early versions of the site:
+            </p>
+            <ClearDataButton />
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-3">Cookies</h2>
+            <h2 className="text-2xl font-semibold text-white mb-3">Hosting</h2>
             <p>
-              Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits. You can disable cookies through your browser settings if you prefer.
+              The site is hosted by Vercel. Like any web host, Vercel receives your IP address, browser type and the address of the page you ask for, and may keep them in request logs to run and protect the service.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-3">Visit Statistics</h2>
+            <p className="mb-4">
+              We use Vercel Web Analytics to see how many people visit and which pages they open. For each page view, Vercel may record the time, the page address, the page that linked you here, your approximate location (country, region and city), and your device type, operating system and browser.
+            </p>
+            <p>
+              It does not use cookies. Vercel tells visits apart with a code made from the request, and says it discards that code after 24 hours. You can read more in <a href="https://vercel.com/docs/analytics/privacy-policy" className="text-blue-400 hover:text-blue-300 underline">Vercel's description of Web Analytics</a>.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-3">Ads</h2>
+            <p>
+              Dodecordle shows no ads. Earlier versions of the site loaded Google AdSense, which may have saved Google cookies in your browser. We cannot remove those from here, but you can delete them in your browser settings.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-3">Changes</h2>
             <p>
-              This Privacy Policy may be updated from time to time. Any changes will be posted on this page.
+              If this policy changes, the new version will be posted on this page with a new date.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-3">Contact</h2>
             <p>
-              If you have any questions about this Privacy Policy, you may contact us at:{" "}
-              <a
-                href="mailto:onurgul6@gmail.com"
-                className="text-blue-400 hover:text-blue-300 underline"
-              >
-                onurgul6@gmail.com
-              </a>
+              For any question about your privacy or this page, write to <a href="mailto:onur@onurgul.ca" className="text-blue-400 hover:text-blue-300 underline">onur@onurgul.ca</a>.
             </p>
           </section>
         </div>

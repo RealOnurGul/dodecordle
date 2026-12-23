@@ -4,7 +4,7 @@ import React, { createContext, useContext, useReducer, useEffect, useState, useR
 import { GameState, createInitialGameState } from '@/lib/types/game';
 import { getDailyWords, getPuzzleNumber, getPuzzleDate, getPracticeWords } from '@/lib/utils/puzzle';
 import { isValidWord, calculateFeedbackForAll } from '@/lib/utils/wordValidation';
-import { saveDailyGame, loadDailyGame } from '@/lib/utils/storage';
+import { saveDailyGame, loadDailyGame, clearSavedData } from '@/lib/utils/storage';
 
 type GameAction =
   | { type: 'INIT_GAME'; targetWords: string[]; isPractice?: boolean }
@@ -120,6 +120,7 @@ interface GameContextType {
   resetGame: () => void;
   initPractice: () => void;
   initDaily: () => void;
+  clearData: () => boolean;
   clearError: () => void;
 }
 
@@ -192,6 +193,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // The game lives here as well as in localStorage, so start it over too.
+  // Otherwise the next change would save the old game again.
+  const clearData = () => {
+    const cleared = clearSavedData();
+    if (cleared) initDaily();
+    return cleared;
+  };
+
   const clearError = () => {
     dispatch({ type: 'CLEAR_ERROR' });
   };
@@ -213,6 +222,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
         resetGame,
         initPractice,
         initDaily,
+        clearData,
         clearError,
       }}
     >

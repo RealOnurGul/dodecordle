@@ -1,16 +1,27 @@
 import { GameState } from '@/lib/types/game';
 import { getPuzzleDate } from './puzzle';
+import { STATS_KEY } from './statistics';
 
 const DAILY_GAME_KEY = 'dodecordle-daily-game';
 const DAILY_GAME_DATE_KEY = 'dodecordle-daily-game-date';
 
+function hasProgress(state: GameState): boolean {
+  return state.guesses.length > 0 || state.currentGuess.length > 0;
+}
+
 /**
- * Save daily game state to localStorage
+ * Save daily game state to localStorage. An untouched game is not kept: it is
+ * the same for everyone and can be rebuilt from the date.
  */
 export function saveDailyGame(state: GameState): void {
   if (typeof window === 'undefined') return;
 
   try {
+    if (!hasProgress(state)) {
+      localStorage.removeItem(DAILY_GAME_KEY);
+      localStorage.removeItem(DAILY_GAME_DATE_KEY);
+      return;
+    }
     localStorage.setItem(DAILY_GAME_KEY, JSON.stringify(state));
     localStorage.setItem(DAILY_GAME_DATE_KEY, state.puzzleDate);
   } catch (error) {
@@ -45,4 +56,20 @@ export function loadDailyGame(): GameState | null {
   }
 
   return null;
+}
+
+/**
+ * Remove everything this site has saved in the browser. Returns false if the
+ * browser refused.
+ */
+export function clearSavedData(): boolean {
+  try {
+    [DAILY_GAME_KEY, DAILY_GAME_DATE_KEY, STATS_KEY].forEach((key) =>
+      localStorage.removeItem(key)
+    );
+    return true;
+  } catch (error) {
+    console.error('Error clearing saved data:', error);
+    return false;
+  }
 }
